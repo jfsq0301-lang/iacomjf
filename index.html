@@ -79,7 +79,7 @@ footer{padding:30px 0;color:#64748B;font-size:14px;text-align:center}
 <div class="small">Seus dados são usados só para este contato. Nada de spam.</div>
 </form></div></div></section>
 <script>
-const ENDPOINT="";  // URL do Google Apps Script (planilha de leads)
+const ENDPOINT="https://script.google.com/macros/s/AKfycbyMDKcNP9443qt1ZBmrHTa2Vngo505GbCA1XDnPn89uOt63-pROJftTlq3ORhZv22Wn/exec";  // URL do Google Apps Script (planilha de leads)
 document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;b.textContent='Enviando…';
 const d=Object.fromEntries(new FormData(e.target));d.origem=location.search||'direto';
 try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)});
