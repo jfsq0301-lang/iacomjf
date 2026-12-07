@@ -1,0 +1,24 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Sua empresa está pronta para a IA? · IA com JF</title><style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,-apple-system,Segoe UI,sans-serif;background:#0D1433;color:#fff;line-height:1.45;padding:24px 18px 40px}
+main{max-width:440px;margin:0 auto}img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.k{display:inline-block;background:#FFD23F;color:#0D1433;font-weight:800;font-size:12px;padding:4px 10px;border-radius:20px;margin-top:16px}
+h1{font-size:28px;line-height:1.15;margin-top:12px}p{color:#C9D2FF;margin-top:10px}ul{margin:12px 0 0 18px;color:#C9D2FF}
+form{background:#fff;color:#0F1419;border-radius:18px;padding:20px;margin-top:20px}label{display:block;font-weight:700;font-size:14px;margin-top:12px}label:first-child{margin-top:0}
+input[type=text],input[type=tel]{width:100%;font-size:16px;padding:12px;border:1px solid #CFD9DE;border-radius:10px;margin-top:5px}
+.ok{display:flex;gap:9px;font-weight:400;font-size:12.5px;color:#536471}.ok input{margin-top:3px}
+button,.dl{display:block;width:100%;text-align:center;border:0;border-radius:12px;padding:15px;margin-top:16px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(90deg,#0EA5E9,#6366F1,#8B5CF6);text-decoration:none;cursor:pointer}
+</style></head><body><main><img src="../logo.png" alt="IA com JF"><div><span class="k">GRATUITO</span></div><h1>Sua empresa está pronta para a IA?</h1><p>Um passo a passo curto para descobrir antes de gastar dinheiro.</p><ul><li>9 itens para marcar</li><li>O que arrumar primeiro</li><li>Plano de 7 dias</li></ul>
+<form id="f"><label>Nome<input type="text" name="nome" required autocomplete="name"></label>
+<label>WhatsApp<input type="tel" name="whatsapp" required placeholder="(98) 90000-0000" autocomplete="tel" pattern="[0-9()+ .\-]{10,20}"></label>
+<label>Empresa e ramo<input type="text" name="empresa" required placeholder="Ex.: comércio, clínica, serviços"></label>
+<label class="ok"><input type="checkbox" required> <span>Aceito que o João Filipe (IA com JF) use estes dados para me enviar o material e falar comigo no WhatsApp. Posso pedir a exclusão quando quiser.</span></label>
+<input type="hidden" name="equipe" value="Material DONO"><input type="hidden" name="dor" value="">
+<button>Quero o material</button></form></main>
+<script>
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;b.textContent='Enviando…';
+const d=Object.fromEntries(new FormData(e.target));d.origem='material-dono '+(location.search||'direto');
+try{await fetch("https://script.google.com/macros/s/AKfycbyMDKcNP9443qt1ZBmrHTa2Vngo505GbCA1XDnPn89uOt63-pROJftTlq3ORhZv22Wn/exec",{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)});
+e.target.innerHTML='<h2>Pronto! ✅</h2><a class="dl" href="passo-a-passo-9132156c.pdf">Abrir o material (PDF)</a>';}
+catch(x){b.disabled=false;b.textContent='Tentar de novo';alert('Não foi possível enviar. Tente novamente.');}});
+</script></body></html>
