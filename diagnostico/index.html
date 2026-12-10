@@ -1,0 +1,68 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnóstico de IA · IA com JF</title><meta name="description" content="Descubra seu nível de uso de IA em 3 minutos.">
+<meta name="robots" content="noindex">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#0F1419;background:#F7F9F9;line-height:1.5}
+.hero{background:#0B1220;color:#fff;padding:26px 0 46px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(29,155,240,.35),transparent 65%);top:-280px;right:-240px}
+.w{max-width:720px;margin:0 auto;padding:0 20px;position:relative}
+.nav{display:flex;align-items:center;gap:10px}.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#0EA5E9,#6366F1);display:flex;align-items:center;justify-content:center;font-weight:800}
+.nav span{color:#94A3B8;font-size:14px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.08;letter-spacing:-1px;margin:34px 0 12px}h1 em{font-style:normal;color:#1D9BF0}
+.hero p{color:#CBD5E1;font-size:17px}
+form{margin:-24px auto 40px}
+.q{background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:20px 20px 16px;margin-top:14px}
+.q h3{font-size:17px;margin-bottom:12px}.q h3 small{color:#1D9BF0;font-weight:800;margin-right:6px}
+.q label{display:flex;gap:10px;align-items:flex-start;border:1px solid #E2E8F0;border-radius:12px;padding:11px 13px;margin-top:8px;cursor:pointer;font-size:15.5px}
+.q label:has(input:checked){border-color:#1D9BF0;background:#F0F9FF}
+.q input[type=radio]{margin-top:4px;accent-color:#1D9BF0}
+.q input[type=text],.q input[type=tel],.q textarea{width:100%;border:1px solid #CBD5E1;border-radius:12px;padding:12px;font:inherit;font-size:16px;margin-top:6px}
+.q textarea{min-height:90px}.lbl{font-size:14px;color:#475569;margin-top:10px;display:block}
+button{width:100%;background:#1D9BF0;color:#fff;border:0;font-weight:800;font-size:18px;padding:16px;border-radius:999px;margin-top:20px;cursor:pointer}
+button:disabled{opacity:.6}
+.small{font-size:13px;color:#64748B;text-align:center;margin-top:10px}
+.res{background:#fff;border:2px solid #1D9BF0;border-radius:20px;padding:26px;margin:-24px auto 40px;display:none}
+.res h2{font-size:28px;letter-spacing:-.5px}.res .n{font-size:15px;color:#1D9BF0;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.res p{color:#334155;margin-top:10px;font-size:16.5px}
+footer{text-align:center;color:#64748B;font-size:13px;padding:20px 0 40px}
+</style></head><body>
+<div class="hero"><div class="w"><div class="nav"><div class="av">IA</div><div><b>João Filipe</b> <span>· @iacomjf</span></div></div>
+<h1>Diagnóstico de <em>IA</em> em 3 minutos</h1><p>Responda com sinceridade, não existe resposta certa. Assim eu preparo um treinamento no seu nível e com exemplos do seu trabalho.</p></div></div>
+<div class="w">
+<form id="f">
+<div class="q"><h3>Seus dados</h3>
+<span class="lbl">Nome</span><input type="text" name="nome" required>
+<span class="lbl">WhatsApp</span><input type="tel" name="whatsapp" placeholder="(98) 90000-0000" required>
+<span class="lbl">Profissão ou área de trabalho</span><input type="text" name="area" placeholder="Ex.: gestor comercial, advogado, dentista…" required></div>
+</form>
+<div class="res" id="res"><div class="n" id="rn"></div><h2 id="rt"></h2><p id="rp"></p><p style="font-size:14px;color:#64748B">Suas respostas já chegaram para mim. Vou te chamar no WhatsApp para combinar o treinamento.</p></div>
+</div>
+<footer>IA com JF · @iacomjf</footer>
+<script>
+const ENDPOINT="https://script.google.com/macros/s/AKfycbyMDKcNP9443qt1ZBmrHTa2Vngo505GbCA1XDnPn89uOt63-pROJftTlq3ORhZv22Wn/exec";
+const Q=[
+["Com que frequência você usa IA (ChatGPT, Claude, Gemini…)?",["Nunca ou quase nunca","Às vezes, algumas vezes por mês","Todo dia ou quase todo dia"]],
+["Quais ferramentas de IA você já usou?",["Nenhuma","Só o ChatGPT","Duas ou mais (Claude, Gemini, Copilot…)"]],
+["Para que você mais usa?",["Ainda não uso / só curiosidade","Textos, dúvidas e pesquisas","Tarefas do trabalho com arquivos, planilhas ou documentos"]],
+["Já mandou um arquivo, foto ou áudio para a IA analisar?",["Não","Uma ou duas vezes","Faço com frequência"]],
+["Quando a resposta da IA vem ruim, o que você faz?",["Desisto ou faço eu mesmo","Pergunto de novo de outro jeito","Dou mais contexto e vou ajustando o pedido"]],
+["Já criou instruções fixas, como Projetos, GPTs ou um assistente próprio?",["Não sei o que é","Já ouvi falar, mas nunca criei","Sim, já criei"]],
+["Você sabe o que é um agente de IA?",["Não","Tenho uma ideia","Sei explicar ou já usei um"]],
+["Já automatizou alguma tarefa (com IA, planilha, script ou integração)?",["Não","Algo simples","Sim, mais de uma"]]
+];
+const f=document.getElementById('f');
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML='<h3><small>'+(i+1)+'/8</small>'+q[0]+'</h3>'+q[1].map((o,v)=>'<label><input type="radio" name="q'+i+'" value="'+v+'" required> '+o+'</label>').join('');f.appendChild(d);});
+const o=document.createElement('div');o.className='q';o.innerHTML='<h3>Qual tarefa do seu trabalho você gostaria que a IA fizesse por você?</h3><textarea name="tarefa" placeholder="Ex.: responder e-mails, montar relatórios, organizar a agenda…"></textarea>';f.appendChild(o);
+const b=document.createElement('button');b.type='submit';b.textContent='Ver meu resultado';f.appendChild(b);
+const s=document.createElement('div');s.className='small';s.textContent='Suas respostas são usadas só para preparar o seu treinamento.';f.appendChild(s);
+f.addEventListener('submit',async e=>{e.preventDefault();b.disabled=true;b.textContent='Enviando…';
+const fd=new FormData(f);let pts=0;const resp=[];Q.forEach((q,i)=>{const v=+fd.get('q'+i);pts+=v;resp.push((i+1)+') '+q[1][v]);});
+let nivel,titulo,txt;
+if(pts<=6){nivel='Iniciante';titulo='Você está começando, e esse é o melhor momento.';txt='Vamos do zero ao uso no dia a dia: como pedir bem, o que a IA faz e os cuidados para usar com segurança.';}
+else if(pts<=11){nivel='Básico avançado';titulo='Você já usa, agora é hora de render mais.';txt='Vamos firmar a base de bons pedidos e avançar para assistentes com instruções fixas e o uso com arquivos no trabalho.';}
+else{nivel='Intermediário';titulo='Você já domina o chat. O próximo passo são os agentes.';txt='Vamos falar de Claude, Claude Code e agentes de IA que executam tarefas de verdade, com exemplos do seu trabalho.';}
+const d={nome:fd.get('nome'),whatsapp:fd.get('whatsapp'),empresa:'[Diagnóstico treinamento] '+fd.get('area'),equipe:'Nível: '+nivel+' ('+pts+'/16)',dor:'Tarefa desejada: '+(fd.get('tarefa')||'-')+' | Respostas: '+resp.join(' · '),origem:'diagnostico-treinamento '+(location.search||'direto')};
+try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)});}catch(x){}
+f.style.display='none';const r=document.getElementById('res');r.style.display='block';
+document.getElementById('rn').textContent='Seu nível: '+nivel;document.getElementById('rt').textContent=titulo;document.getElementById('rp').textContent=txt;window.scrollTo({top:0,behavior:'smooth'});});
+</script></body></html>
